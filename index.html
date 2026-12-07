@@ -1,0 +1,1181 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1001 Parfums</title>
+<meta name="description" content="1001 Parfums : roll-on parfums et muscs, en 6, 12 ou 25 ml. Commande sur WhatsApp.">
+<meta property="og:title" content="1001 Parfums">
+<meta property="og:description" content="Roll-on parfums et muscs. Commande sur WhatsApp.">
+<meta property="og:image" content="img/my-oud.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Mise en page : un flacon au centre de tout. Accueil qui suit la souris, défilé où le flacon tourne au scroll, collection, commande WhatsApp. */
+:root {
+  --fond: #F6F4F1;          /* porcelaine */
+  --fond-2: #ECE8E2;
+  --encre: #1D1A16;
+  --encre-douce: #6B645B;
+  --or: #A97B2C;            /* l'or des bouchons */
+  --or-clair: #E9D7B0;
+  --ligne: rgba(29, 26, 22, .12);
+  --teinte: var(--fond);    /* change avec le parfum affiché */
+  --wa: #1F8F55;
+  --display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --texte: "Manrope", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+:root[data-ambiance="lin"]   { --fond: #EFE9E0; --fond-2: #E4DCD0; }
+:root[data-ambiance="brume"] { --fond: #EFF1F3; --fond-2: #E1E5EA; --or: #9A7A3E; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--fond); color: var(--encre);
+  font: 16px/1.6 var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fond); }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+.gouttiere { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.large { max-width: 1180px; margin: 0 auto; }
+.petit-titre { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--encre-douce); font-weight: 500; }
+.prix { font-variant-numeric: tabular-nums; }
+
+/* Bandeau maquette */
+.maquette {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  padding-block: 8px; font-size: 13px; background: var(--encre); color: #F6F4F1;
+}
+.maquette .choix { display: flex; gap: 6px; align-items: center; }
+.maquette button { background: transparent; border: 1px solid rgba(246,244,241,.35); color: #F6F4F1; border-radius: 99px; padding: 3px 12px; font-size: 12px; }
+.maquette button[aria-pressed="true"] { background: #F6F4F1; color: var(--encre); }
+
+/* En-tête */
+header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--fond) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ligne);
+}
+header .large { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.logo { font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: .02em; text-decoration: none; }
+.logo small { font-family: var(--texte); font-size: 10px; letter-spacing: .3em; font-weight: 500; margin-left: 6px; vertical-align: 4px; }
+nav { display: flex; gap: 24px; font-size: 14px; }
+nav a { text-decoration: none; color: var(--encre-douce); }
+nav a:hover { color: var(--encre); }
+.btn-panier {
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--encre); background: transparent;
+  border-radius: 99px; padding: 8px 16px; font-size: 14px; font-weight: 500; white-space: nowrap;
+}
+.btn-panier b { background: var(--encre); color: var(--fond); border-radius: 99px; min-width: 22px; height: 22px; display: inline-grid; place-items: center; font-size: 12px; }
+@media (max-width: 720px) { nav { display: none; } }
+.droite { display: flex; align-items: center; gap: 8px; }
+.langue { font: inherit; font-size: 13px; border: 1px solid var(--ligne); border-radius: 99px; padding: 7px 10px; background: transparent; color: var(--encre); max-width: 120px; }
+@media (max-width: 420px) { .langue { max-width: 64px; } .btn-panier { padding: 8px 12px; } }
+/* Langues : polices adaptées et arabe de droite à gauche */
+html[lang="ar"] { --display: "Amiri", serif; --texte: "Noto Sans Arabic", "Segoe UI", sans-serif; }
+html[lang="ar"] * { letter-spacing: 0 !important; }
+html[lang="ru"] { --display: "Playfair Display", "Times New Roman", serif; }
+html[lang="zh"] { --display: "Noto Serif SC", serif; --texte: "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+html[lang="zh"] .petit-titre { letter-spacing: .08em; }
+html[dir="rtl"] .fiche { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); }
+html[dir="rtl"] .compteur { right: auto; left: max(16px, env(safe-area-inset-left, 0px)); }
+html[dir="rtl"] .chiffres { justify-items: start; text-align: left; }
+
+/* Accueil */
+.accueil { position: relative; overflow: hidden; padding-block: 48px 72px; }
+.accueil .large { display: grid; grid-template-columns: 1fr minmax(220px, 360px) 1fr; align-items: center; gap: 24px; }
+.mille {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  font-family: var(--display); font-weight: 400; font-size: clamp(160px, 34vw, 460px); line-height: .8;
+  color: transparent; -webkit-text-stroke: 1px var(--or-clair); letter-spacing: -.02em; user-select: none;
+}
+.accueil h1 {
+  font-family: var(--display); font-weight: 400; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02;
+  margin: 12px 0 20px; text-wrap: balance; position: relative;
+}
+.accueil h1 em { color: var(--or); }
+.accueil p { color: var(--encre-douce); max-width: 34ch; margin: 0 0 28px; position: relative; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 99px;
+  padding: 14px 24px; background: var(--encre); color: var(--fond); font-weight: 700; font-size: 15px; text-decoration: none;
+  transition: transform .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.clair { background: transparent; color: var(--encre); border: 1px solid var(--encre); }
+.scene { perspective: 1100px; display: grid; place-items: center; position: relative; }
+.flacon-accueil {
+  height: min(58svh, 460px); width: auto; transform-style: preserve-3d;
+  animation: flotte 6s ease-in-out infinite; will-change: transform;
+}
+@keyframes flotte { 50% { translate: 0 -10px; } }
+.trois-d-accueil { display: block; width: min(100%, 420px); height: min(64svh, 520px); cursor: grab; touch-action: pan-y; }
+.trois-d-accueil.tient { cursor: grabbing; }
+.scene.en-3d .flacon-accueil, .scene.en-3d .ombre { display: none; }
+.scene .astuce { margin-top: -8px; font-size: 12px; color: var(--encre-douce); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .6s; }
+.scene.en-3d .astuce { opacity: 1; }
+.ombre { width: 60%; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(29,26,22,.25), transparent); margin-top: 6px; }
+.chiffres { display: grid; gap: 22px; justify-items: end; text-align: right; position: relative; }
+.chiffres div { display: grid; }
+.chiffres strong { font-family: var(--display); font-size: 44px; font-weight: 400; line-height: 1; }
+.chiffres span { font-size: 13px; color: var(--encre-douce); }
+@media (max-width: 860px) {
+  .accueil .large { grid-template-columns: 1fr; text-align: center; }
+  .accueil p { margin-inline: auto; }
+  .chiffres { grid-auto-flow: column; justify-content: center; justify-items: center; text-align: center; }
+}
+
+/* Défilé : le flacon tourne au scroll */
+.defile { position: relative; background: var(--teinte); transition: background-color .6s; }
+.defile .collant { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); height: calc(100svh - 64px); overflow: hidden; display: grid; place-items: center; }
+.nom-geant {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  font-family: var(--display); font-style: italic; font-size: clamp(72px, 15vw, 220px); line-height: 1; white-space: nowrap;
+  color: rgba(29,26,22,.07); transition: opacity .4s;
+}
+.defile .scene { height: auto; }
+.defile canvas.trois-d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.defile.en-3d .scene, .defile.en-3d .nom-geant { visibility: hidden; }
+.defile .flacon { height: min(62svh, 580px); width: auto; filter: drop-shadow(0 30px 30px rgba(29,26,22,.18)); backface-visibility: hidden; will-change: transform; }
+.fiche {
+  position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 32px; width: min(320px, calc(100% - 32px));
+  background: rgba(255,255,255,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--ligne); border-radius: 18px; padding: 18px 20px; display: grid; gap: 6px;
+}
+.fiche h3 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0; line-height: 1.1; }
+.fiche .ligne { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; }
+.fiche .prix { font-size: 20px; font-weight: 700; }
+.choix { display: grid; gap: 6px; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.puce { border: 1px solid var(--ligne); background: transparent; border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--encre); transition: background .2s, color .2s, border-color .2s; }
+.puce:hover { border-color: var(--encre); }
+.puce[aria-pressed="true"] { background: var(--encre); color: var(--fond); border-color: var(--encre); }
+.carte .bas-carte { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.carte .bas-carte .prix { font-weight: 700; }
+.a-completer { font-size: 12px; color: var(--encre-douce); border: 1px dashed var(--or); border-radius: 8px; padding: 4px 8px; justify-self: start; }
+.compteur {
+  position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: 50%; translate: 0 -50%;
+  display: grid; gap: 10px; font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.compteur span { width: 8px; height: 8px; border-radius: 50%; background: var(--ligne); transition: background .3s, transform .3s; }
+.compteur span.actif { background: var(--or); transform: scale(1.4); }
+.aide { position: absolute; top: 20px; left: 50%; translate: -50% 0; font-size: 12px; color: var(--encre-douce); letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 640px) {
+  .defile .scene { translate: 0 -14%; } .defile .flacon { height: 46svh; }
+  .fiche { bottom: 16px; }
+}
+
+/* Collection */
+section.bloc { padding-block: 88px; }
+.titre-bloc { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 40px; }
+.titre-bloc h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4.6vw, 60px); margin: 6px 0 0; line-height: 1.05; }
+.titre-bloc p { color: var(--encre-douce); max-width: 40ch; margin: 0; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 20px; }
+.carte { display: grid; gap: 12px; perspective: 800px; }
+.carte .vitrine {
+  aspect-ratio: 4 / 5; max-width: 100%; border-radius: 16px; background: var(--fond-2); overflow: hidden;
+  position: relative; transform-style: preserve-3d; transition: transform .25s ease-out;
+}
+.carte .vitrine img { position: absolute; inset: 8% 0; width: 100%; height: 84%; object-fit: contain; transition: transform .25s ease-out; }
+.carte .vitrine.ambiance img { inset: 0; height: 100%; object-fit: cover; }
+.carte .infos { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+.carte h3 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0; line-height: 1.15; }
+.carte .type { font-size: 13px; color: var(--encre-douce); }
+.ajout {
+  border: 1px solid var(--encre); background: transparent; border-radius: 99px; padding: 8px 14px; font-size: 13px; font-weight: 700; white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.ajout:hover, .ajout.fait { background: var(--encre); color: var(--fond); }
+
+/* Comment commander */
+.etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px; counter-reset: e; }
+.etape { border-top: 1px solid var(--encre); padding-top: 18px; }
+.etape::before { counter-increment: e; content: counter(e); font-family: var(--display); font-size: 40px; line-height: 1; color: var(--or); }
+.etape h3 { margin: 10px 0 6px; font-size: 18px; }
+.etape p { margin: 0; color: var(--encre-douce); }
+
+footer { border-top: 1px solid var(--ligne); padding-block: 40px; font-size: 14px; color: var(--encre-douce); }
+footer .large { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+/* Panier WhatsApp */
+.voile { position: fixed; inset: 0; background: rgba(29,26,22,.35); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.voile.ouvert { opacity: 1; pointer-events: auto; }
+.panier {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); z-index: 50; background: var(--fond);
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) 20px;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 16px; translate: 100% 0; transition: translate .35s cubic-bezier(.2,.8,.2,1);
+  box-shadow: -20px 0 60px rgba(29,26,22,.12);
+}
+.panier.ouvert { translate: 0 0; }
+.panier .haut { display: flex; justify-content: space-between; align-items: center; }
+.panier h2 { font-family: var(--display); font-weight: 400; font-size: 32px; margin: 0; }
+.fermer { background: none; border: 0; font-size: 28px; line-height: 1; padding: 4px 8px; }
+.liste { overflow: auto; display: grid; align-content: start; gap: 12px; min-height: 0; }
+.article { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--ligne); }
+.article img { width: 52px; height: 64px; object-fit: contain; background: var(--fond-2); border-radius: 8px; }
+.article strong { font-family: var(--display); font-weight: 400; font-size: 18px; display: block; }
+.article small { color: var(--encre-douce); }
+.qte { display: flex; align-items: center; gap: 6px; }
+.qte button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--ligne); background: transparent; }
+.vide { color: var(--encre-douce); text-align: center; padding-block: 40px; }
+.bas { display: grid; gap: 12px; }
+.total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; }
+.champs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.champs input { width: 100%; border: 1px solid var(--ligne); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; background: #fff; color: var(--encre); }
+.btn-wa { justify-content: center; background: var(--wa); color: #fff; }
+.note { font-size: 12px; color: var(--encre-douce); margin: 0; }
+.apercu { font-size: 12px; white-space: pre-wrap; background: var(--fond-2); border-radius: 10px; padding: 10px 12px; margin: 0; max-height: 120px; overflow: auto; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); translate: -50% 20px; z-index: 60;
+  background: var(--encre); color: var(--fond); padding: 10px 18px; border-radius: 99px; font-size: 14px; opacity: 0; transition: opacity .25s, translate .25s; pointer-events: none;
+}
+.toast.vu { opacity: 1; translate: -50% 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flacon-accueil { animation: none; }
+  .defile .flacon, .carte .vitrine, .carte .vitrine img { transition: none; }
+}
+</style>
+
+<header class="gouttiere">
+  <div class="large">
+    <a class="logo" href="#haut">1001<small>PARFUMS</small></a>
+    <nav aria-label="Menu">
+      <a href="#defile" data-t="nav.defile">Le défilé</a>
+      <a href="#collection" data-t="nav.collection">Collection</a>
+      <a href="#commander" data-t="nav.commander">Commander</a>
+    </nav>
+    <div class="droite">
+      <select class="langue" id="langue" aria-label="Langue" data-ta="langue" hidden>
+        <option value="fr">FR · Français</option><option value="en">EN · English</option><option value="es">ES · Español</option>
+        <option value="ar">AR · العربية</option><option value="ru">RU · Русский</option><option value="zh">ZH · 中文</option>
+      </select>
+      <button class="btn-panier" type="button" id="ouvrir-panier"><span data-t="commande">Ma commande</span> <b id="nb">0</b></button>
+    </div>
+  </div>
+</header>
+
+<section class="accueil gouttiere" id="haut">
+  <div class="mille" aria-hidden="true">1001</div>
+  <div class="large">
+    <div>
+      <div class="petit-titre" data-t="hero.kicker">Parfums roll-on</div>
+      <h1 data-t="hero.h1">Ton parfum, <em>au creux</em> de la main.</h1>
+      <p data-t="hero.p">Des flacons roll-on à glisser dans le sac, à poser sur les poignets et le cou. Tu choisis, tu envoies ta commande sur WhatsApp, Alex te répond.</p>
+      <a class="btn" href="#defile" data-t="hero.btn">Découvrir les parfums ↓</a>
+    </div>
+    <div class="scene" id="scene-accueil">
+      <img class="flacon-accueil" id="flacon-accueil" src="img/my-oud.png" alt="Flacon roll-on 1001 My Oud">
+      <div class="ombre"></div>
+      <div class="astuce" aria-hidden="true" data-t="hero.astuce">Fais-le tourner ↔</div>
+    </div>
+    <div class="chiffres">
+      <div><strong>9</strong><span data-t="chiffre.parfums">parfums</span></div>
+      <div><strong class="prix" id="des-prix">4,99 €</strong><span data-t="chiffre.prix">le roll-on, dès<br>6, 12 ou 25 ml</span></div>
+      <div><strong>1</strong><span data-t="chiffre.message">message WhatsApp<br>pour commander</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="defile" id="defile" aria-label="Le défilé des parfums">
+  <div class="collant">
+    <div class="aide" data-t="defile.aide">Fais défiler, le flacon tourne en 3D</div>
+    <div class="nom-geant" id="nom-geant" aria-hidden="true">My Oud</div>
+    <div class="scene"><img class="flacon" id="flacon" src="img/my-oud.png" alt=""></div>
+    <div class="fiche" aria-live="polite">
+      <div class="petit-titre" id="f-type">Roll-on parfum · Mixte</div>
+      <h3 id="f-nom">1001 My Oud</h3>
+      <div class="choix" id="f-choix" data-ml="12" data-q="premium">
+        <div class="puces" role="group" aria-label="Contenance" data-ta="contenance"><button class="puce" type="button" data-set-ml="6">6 <span data-t="ml">ml</span></button><button class="puce" type="button" data-set-ml="12">12 <span data-t="ml">ml</span></button><button class="puce" type="button" data-set-ml="25">25 <span data-t="ml">ml</span></button></div>
+        <div class="puces" role="group" aria-label="Qualité" data-ta="qualite"><button class="puce" type="button" data-set-q="standard" data-t="q.standard">Standard</button><button class="puce" type="button" data-set-q="premium" data-t="q.premium">Premium</button></div>
+        <div class="ligne">
+          <span class="prix prix-var" id="f-prix">19,99 €</span>
+          <button class="ajout" type="button" id="f-ajout">Ajouter</button>
+        </div>
+      </div>
+    </div>
+    <div class="compteur" id="compteur" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="bloc gouttiere" id="collection">
+  <div class="large">
+    <div class="titre-bloc">
+      <div>
+        <div class="petit-titre" data-t="nav.collection">Collection</div>
+        <h2 data-t="collection.h2">Les neuf parfums</h2>
+      </div>
+      <p data-t="collection.p">Passe la souris sur un flacon pour le faire pivoter. Ajoute ceux que tu veux, la commande part sur WhatsApp.</p>
+    </div>
+    <div class="grille" id="grille"></div>
+  </div>
+</section>
+
+<section class="bloc gouttiere" id="commander" style="background: var(--fond-2)">
+  <div class="large">
+    <div class="titre-bloc">
+      <div>
+        <div class="petit-titre" data-t="commander.kicker">Commander</div>
+        <h2 data-t="commander.h2">Simple comme un message</h2>
+      </div>
+    </div>
+    <div class="etapes">
+      <div class="etape"><h3 data-t="e1.h">Choisis tes parfums</h3><p data-t="e1.p">Ajoute-les à ta commande depuis le défilé ou la collection.</p></div>
+      <div class="etape"><h3 data-t="e2.h">Envoie sur WhatsApp</h3><p data-t="e2.p">Le message est prêt : la liste, le total, ton prénom et ta ville.</p></div>
+      <div class="etape"><h3 data-t="e3.h">Alex te répond</h3><p data-t="e3.p">Il confirme la livraison et le paiement avec toi.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="gouttiere">
+  <div class="large">
+    <span>1001 Parfums · maquette Ngora Studio</span>
+    <a href="https://www.tiktok.com/@1001parfumstore">TikTok : @1001parfumstore</a>
+  </div>
+</footer>
+
+<div class="voile" id="voile"></div>
+<aside class="panier" id="panier" aria-label="Ma commande" aria-hidden="true">
+  <div class="haut"><h2 data-t="commande">Ma commande</h2><button class="fermer" type="button" id="fermer" aria-label="Fermer" data-ta="fermer">×</button></div>
+  <div class="liste" id="liste"></div>
+  <div class="bas">
+    <div class="total"><span data-t="total">Total</span><span class="prix" id="total">0 €</span></div>
+    <div class="champs">
+      <input id="prenom" placeholder="Prénom" data-tp="prenom" autocomplete="given-name">
+      <input id="ville" placeholder="Ville" data-tp="ville" autocomplete="address-level2">
+    </div>
+    <pre class="apercu" id="apercu"></pre>
+    <a class="btn btn-wa" id="envoyer" href="#" target="_blank" rel="noopener" data-t="envoyer">Envoyer sur WhatsApp</a>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PARFUMS = [
+  { id: "my-oud", nom: "My Oud", type: "Roll-on parfum", teinte: "#EDE3D6" },
+  { id: "milano", nom: "Milano", type: "Roll-on parfum", teinte: "#E5EBF2" },
+  { id: "sweet-seduction", nom: "Sweet Séduction", type: "Roll-on parfum", teinte: "#F1E1E1" },
+  { id: "my-life", nom: "My Life", type: "Roll-on parfum", teinte: "#F6E7EA" },
+  { id: "shibam", nom: "Shibam", type: "Roll-on parfum", teinte: "#ECE6D8" },
+  { id: "so-beautiful", nom: "So Beautiful", type: "Roll-on parfum", teinte: "#F4EAE2" },
+  { id: "musc-rose", nom: "Musc Rose", type: "Musc", teinte: "#F7E6EC" },
+  { id: "elegance", nom: "Élégance", type: "Roll-on parfum", ambiance: true },
+  { id: "princesse", nom: "Princesse", type: "Roll-on parfum", ambiance: true },
+];
+/* Prix par contenance et qualité : grille d'Alex arrondie à ,99 (le 25 ml standard est une proposition).
+   À VALIDER AVEC ALEX. Pour changer un prix, il suffit de modifier ce tableau. */
+const TAILLES = [6, 12, 25];
+const QUALITES = { standard: "Standard", premium: "Premium" };
+const GRILLE = {
+  standard: { 6: 4.99, 12: 11.99, 25: 19.99 },
+  premium:  { 6: 9.99, 12: 19.99, 25: 29.99 },
+};
+const prixDe = (ml, q) => GRILLE[q][ml];
+const cle = (id, ml, q) => `${id}|${ml}|${q}`;
+const lit = k => { const [id, ml, q] = k.split("|"); return { p: PARFUMS.find(x => x.id === id), ml: +ml, q }; };
+const nomVariante = (ml, q) => `${ml} ${t("ml")} · ${qualiteDe(q)}`;
+const panier = new Map();  // commande : clé parfum|contenance|qualité → quantité
+const src = p => `img/${p.id}.${p.ambiance ? "jpg" : "png"}`;
+const DEFILE = PARFUMS.filter(p => !p.ambiance);
+const $ = s => document.querySelector(s);
+const euros = n => new Intl.NumberFormat(LOCALES[langue], { style: "currency", currency: "EUR", minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0 }).format(Math.round(n * 100) / 100);
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Langues : français, anglais, espagnol, arabe (de droite à gauche), russe, chinois.
+   Traductions à faire relire : Alex (anglais, espagnol, arabe), une personne de langue maternelle (russe, chinois). */
+const TEXTES = {
+"fr": {
+"nav.defile": "Le défilé",
+"nav.collection": "Collection",
+"nav.commander": "Commander",
+"commande": "Ma commande",
+"hero.kicker": "Parfums roll-on",
+"hero.h1": "Ton parfum, <em>au creux</em> de la main.",
+"hero.p": "Des flacons roll-on à glisser dans le sac, à poser sur les poignets et le cou. Tu choisis, tu envoies ta commande sur WhatsApp, Alex te répond.",
+"hero.btn": "Découvrir les parfums ↓",
+"hero.astuce": "Fais-le tourner ↔",
+"chiffre.parfums": "parfums",
+"chiffre.prix": "le roll-on, dès<br>6, 12 ou 25 ml",
+"chiffre.message": "message WhatsApp<br>pour commander",
+"defile.aide": "Fais défiler, le flacon tourne en 3D",
+"mixte": "Mixte",
+"type.Roll-on parfum": "Roll-on parfum",
+"type.Musc": "Musc",
+"notes": "Notes olfactives à compléter avec Alex",
+"contenance": "Contenance",
+"qualite": "Qualité",
+"q.standard": "Standard",
+"q.premium": "Premium",
+"ml": "ml",
+"ajouter": "Ajouter",
+"ajoute": "Ajouté ✓",
+"des": "dès",
+"collection.h2": "Les neuf parfums",
+"collection.p": "Passe la souris sur un flacon pour le faire pivoter. Ajoute ceux que tu veux, la commande part sur WhatsApp.",
+"commander.kicker": "Commander",
+"commander.h2": "Simple comme un message",
+"e1.h": "Choisis tes parfums",
+"e1.p": "Ajoute-les à ta commande depuis le défilé ou la collection.",
+"e2.h": "Envoie sur WhatsApp",
+"e2.p": "Le message est prêt : la liste, le total, ton prénom et ta ville.",
+"e3.h": "Alex te répond",
+"e3.p": "Il confirme la livraison et le paiement avec toi.",
+"fermer": "Fermer",
+"vide": "Ta commande est vide.<br>Ajoute un parfum depuis le défilé ou la collection.",
+"total": "Total",
+"prenom": "Prénom",
+"ville": "Ville",
+"apercu": "Le message WhatsApp apparaîtra ici.",
+"envoyer": "Envoyer sur WhatsApp",
+"note": "Maquette : le numéro d'Alex n'est pas encore branché, WhatsApp te demandera à qui envoyer.",
+"msg.bonjour": "Bonjour Alex, je voudrais commander :",
+"msg.total": "Total :",
+"msg.prenom": "Prénom :",
+"msg.ville": "Ville :",
+"toast.ajoute": "{nom} ajouté",
+"langue": "Langue"
+},
+"en": {
+"nav.defile": "The showcase",
+"nav.collection": "Collection",
+"nav.commander": "Order",
+"commande": "My order",
+"hero.kicker": "Roll-on perfumes",
+"hero.h1": "Your perfume, <em>in the palm</em> of your hand.",
+"hero.p": "Roll-on bottles to slip into your bag and apply to your wrists and neck. Pick your scents, send your order on WhatsApp, and Alex replies.",
+"hero.btn": "Discover the perfumes ↓",
+"hero.astuce": "Spin it ↔",
+"chiffre.parfums": "perfumes",
+"chiffre.prix": "per roll-on, from<br>6, 12 or 25 ml",
+"chiffre.message": "WhatsApp message<br>to order",
+"defile.aide": "Scroll down, the bottle spins in 3D",
+"mixte": "Unisex",
+"type.Roll-on parfum": "Roll-on perfume",
+"type.Musc": "Musk",
+"notes": "Scent notes: to be added with Alex",
+"contenance": "Size",
+"qualite": "Quality",
+"q.standard": "Standard",
+"q.premium": "Premium",
+"ml": "ml",
+"ajouter": "Add",
+"ajoute": "Added ✓",
+"des": "from",
+"collection.h2": "The nine perfumes",
+"collection.p": "Hover over a bottle to turn it. Add the ones you like; your order goes out on WhatsApp.",
+"commander.kicker": "Ordering",
+"commander.h2": "As simple as a message",
+"e1.h": "Choose your perfumes",
+"e1.p": "Add them to your order from the showcase or the collection.",
+"e2.h": "Send it on WhatsApp",
+"e2.p": "The message is ready: the list, the total, your first name and your city.",
+"e3.h": "Alex replies",
+"e3.p": "He confirms delivery and payment with you.",
+"fermer": "Close",
+"vide": "Your order is empty.<br>Add a perfume from the showcase or the collection.",
+"total": "Total",
+"prenom": "First name",
+"ville": "City",
+"apercu": "Your WhatsApp message will appear here.",
+"envoyer": "Send on WhatsApp",
+"note": "Mock-up: Alex's number isn't connected yet, so WhatsApp will ask who to send it to.",
+"msg.bonjour": "Hello Alex, I would like to order:",
+"msg.total": "Total:",
+"msg.prenom": "First name:",
+"msg.ville": "City:",
+"toast.ajoute": "{nom} added",
+"langue": "Language"
+},
+"es": {
+"nav.defile": "El desfile",
+"nav.collection": "Colección",
+"nav.commander": "Pedir",
+"commande": "Mi pedido",
+"hero.kicker": "Perfumes roll-on",
+"hero.h1": "Tu perfume, <em>en la palma</em> de tu mano.",
+"hero.p": "Frascos roll-on para llevar en el bolso y aplicar en las muñecas y el cuello. Eliges, envías tu pedido por WhatsApp y Alex te responde.",
+"hero.btn": "Descubre los perfumes ↓",
+"hero.astuce": "Hazlo girar ↔",
+"chiffre.parfums": "perfumes",
+"chiffre.prix": "el roll-on, desde<br>6, 12 o 25 ml",
+"chiffre.message": "mensaje de WhatsApp<br>para pedir",
+"defile.aide": "Desplázate, el frasco gira en 3D",
+"mixte": "Unisex",
+"type.Roll-on parfum": "Perfume roll-on",
+"type.Musc": "Almizcle",
+"notes": "Notas olfativas: por completar con Alex",
+"contenance": "Tamaño",
+"qualite": "Calidad",
+"q.standard": "Estándar",
+"q.premium": "Premium",
+"ml": "ml",
+"ajouter": "Añadir",
+"ajoute": "Añadido ✓",
+"des": "desde",
+"collection.h2": "Los nueve perfumes",
+"collection.p": "Pasa el ratón por un frasco para girarlo. Añade los que quieras; el pedido se envía por WhatsApp.",
+"commander.kicker": "Pedir",
+"commander.h2": "Tan simple como un mensaje",
+"e1.h": "Elige tus perfumes",
+"e1.p": "Añádelos a tu pedido desde el desfile o la colección.",
+"e2.h": "Envíalo por WhatsApp",
+"e2.p": "El mensaje está listo: la lista, el total, tu nombre y tu ciudad.",
+"e3.h": "Alex te responde",
+"e3.p": "Confirma contigo la entrega y el pago.",
+"fermer": "Cerrar",
+"vide": "Tu pedido está vacío.<br>Añade un perfume desde el desfile o la colección.",
+"total": "Total",
+"prenom": "Nombre",
+"ville": "Ciudad",
+"apercu": "El mensaje de WhatsApp aparecerá aquí.",
+"envoyer": "Enviar por WhatsApp",
+"note": "Maqueta: el número de Alex aún no está conectado; WhatsApp te preguntará a quién enviarlo.",
+"msg.bonjour": "Hola Alex, quisiera pedir:",
+"msg.total": "Total:",
+"msg.prenom": "Nombre:",
+"msg.ville": "Ciudad:",
+"toast.ajoute": "{nom} añadido",
+"langue": "Idioma"
+},
+"ar": {
+"nav.defile": "العرض",
+"nav.collection": "المجموعة",
+"nav.commander": "اطلب",
+"commande": "طلبي",
+"hero.kicker": "عطور رول أون",
+"hero.h1": "عطرك، <em>في راحة</em> يدك.",
+"hero.p": "عبوات رول أون تضعها في حقيبتك وتمرّرها على المعصمين والعنق. اختر عطرك، أرسل طلبك عبر واتساب، وسيرد عليك أليكس.",
+"hero.btn": "اكتشف العطور ↓",
+"hero.astuce": "أدِره ↔",
+"chiffre.parfums": "عطور",
+"chiffre.prix": "سعر الرول أون ابتداءً<br>6 أو 12 أو 25 مل",
+"chiffre.message": "رسالة واتساب<br>للطلب",
+"defile.aide": "مرّر للأسفل، العبوة تدور ثلاثية الأبعاد",
+"mixte": "للجنسين",
+"type.Roll-on parfum": "عطر رول أون",
+"type.Musc": "مسك",
+"notes": "المكونات العطرية: تُضاف لاحقًا مع أليكس",
+"contenance": "الحجم",
+"qualite": "الجودة",
+"q.standard": "عادي",
+"q.premium": "فاخر",
+"ml": "مل",
+"ajouter": "أضف",
+"ajoute": "أُضيف ✓",
+"des": "ابتداءً من",
+"collection.h2": "العطور التسعة",
+"collection.p": "مرّر الفأرة على العبوة لتدويرها. أضف ما يعجبك، ويُرسل الطلب عبر واتساب.",
+"commander.kicker": "الطلب",
+"commander.h2": "بسهولة رسالة واحدة",
+"e1.h": "اختر عطورك",
+"e1.p": "أضفها إلى طلبك من العرض أو المجموعة.",
+"e2.h": "أرسل عبر واتساب",
+"e2.p": "الرسالة جاهزة: القائمة والمجموع واسمك ومدينتك.",
+"e3.h": "أليكس يرد عليك",
+"e3.p": "يؤكد معك التوصيل والدفع.",
+"fermer": "إغلاق",
+"vide": "طلبك فارغ.<br>أضف عطرًا من العرض أو المجموعة.",
+"total": "المجموع",
+"prenom": "الاسم",
+"ville": "المدينة",
+"apercu": "ستظهر رسالة واتساب هنا.",
+"envoyer": "أرسل عبر واتساب",
+"note": "نموذج أولي: رقم أليكس غير مرتبط بعد، وسيسألك واتساب لمن تُرسل الرسالة.",
+"msg.bonjour": "مرحبًا أليكس، أود أن أطلب:",
+"msg.total": "المجموع:",
+"msg.prenom": "الاسم:",
+"msg.ville": "المدينة:",
+"toast.ajoute": "تمت إضافة {nom}",
+"langue": "اللغة"
+},
+"ru": {
+"nav.defile": "Витрина",
+"nav.collection": "Коллекция",
+"nav.commander": "Заказать",
+"commande": "Мой заказ",
+"hero.kicker": "Роликовые духи",
+"hero.h1": "Твой аромат — <em>на ладони</em>.",
+"hero.p": "Роликовые флаконы, которые легко носить в сумке и наносить на запястья и шею. Выбирай, отправляй заказ в WhatsApp — Алекс ответит.",
+"hero.btn": "Смотреть ароматы ↓",
+"hero.astuce": "Покрути его ↔",
+"chiffre.parfums": "ароматов",
+"chiffre.prix": "цена ролика от<br>6, 12 или 25 мл",
+"chiffre.message": "сообщение в WhatsApp<br>для заказа",
+"defile.aide": "Листай вниз — флакон вращается в 3D",
+"mixte": "Унисекс",
+"type.Roll-on parfum": "Роликовые духи",
+"type.Musc": "Мускус",
+"notes": "Ноты аромата: будут добавлены с Алексом",
+"contenance": "Объём",
+"qualite": "Качество",
+"q.standard": "Стандарт",
+"q.premium": "Премиум",
+"ml": "мл",
+"ajouter": "Добавить",
+"ajoute": "Добавлено ✓",
+"des": "от",
+"collection.h2": "Девять ароматов",
+"collection.p": "Наведи курсор на флакон, чтобы повернуть его. Добавляй понравившиеся — заказ уйдёт в WhatsApp.",
+"commander.kicker": "Заказ",
+"commander.h2": "Просто, как сообщение",
+"e1.h": "Выбери ароматы",
+"e1.p": "Добавь их в заказ из витрины или коллекции.",
+"e2.h": "Отправь в WhatsApp",
+"e2.p": "Сообщение готово: список, сумма, твоё имя и город.",
+"e3.h": "Алекс ответит",
+"e3.p": "Он подтвердит с тобой доставку и оплату.",
+"fermer": "Закрыть",
+"vide": "Твой заказ пуст.<br>Добавь аромат из витрины или коллекции.",
+"total": "Итого",
+"prenom": "Имя",
+"ville": "Город",
+"apercu": "Здесь появится сообщение для WhatsApp.",
+"envoyer": "Отправить в WhatsApp",
+"note": "Макет: номер Алекса ещё не подключён, WhatsApp спросит, кому отправить.",
+"msg.bonjour": "Здравствуйте, Алекс! Я хочу заказать:",
+"msg.total": "Итого:",
+"msg.prenom": "Имя:",
+"msg.ville": "Город:",
+"toast.ajoute": "{nom}: добавлено",
+"langue": "Язык"
+},
+"zh": {
+"nav.defile": "香氛展示",
+"nav.collection": "系列",
+"nav.commander": "下单",
+"commande": "我的订单",
+"hero.kicker": "滚珠香水",
+"hero.h1": "你的香水，<em>握在</em>掌心。",
+"hero.p": "滚珠香水瓶，随手放进包里，轻抹于手腕和颈间。选好香水，通过 WhatsApp 发送订单，Alex 会回复你。",
+"hero.btn": "探索香水 ↓",
+"hero.astuce": "转动它 ↔",
+"chiffre.parfums": "款香水",
+"chiffre.prix": "滚珠瓶起价<br>6、12 或 25 毫升",
+"chiffre.message": "条 WhatsApp 消息<br>即可下单",
+"defile.aide": "向下滚动，瓶子会 3D 旋转",
+"mixte": "中性",
+"type.Roll-on parfum": "滚珠香水",
+"type.Musc": "麝香",
+"notes": "香调：待与 Alex 补充",
+"contenance": "容量",
+"qualite": "品质",
+"q.standard": "标准",
+"q.premium": "高级",
+"ml": "ml",
+"ajouter": "加入",
+"ajoute": "已加入 ✓",
+"des": "起价",
+"collection.h2": "九款香水",
+"collection.p": "将鼠标移到瓶子上即可转动。添加你喜欢的香水，订单通过 WhatsApp 发送。",
+"commander.kicker": "下单",
+"commander.h2": "一条消息就搞定",
+"e1.h": "挑选香水",
+"e1.p": "在展示区或系列中将它们加入订单。",
+"e2.h": "通过 WhatsApp 发送",
+"e2.p": "消息已准备好：清单、总价、你的名字和城市。",
+"e3.h": "Alex 会回复你",
+"e3.p": "他会与你确认配送和付款。",
+"fermer": "关闭",
+"vide": "你的订单是空的。<br>从展示区或系列中添加香水。",
+"total": "合计",
+"prenom": "名字",
+"ville": "城市",
+"apercu": "WhatsApp 消息将显示在这里。",
+"envoyer": "通过 WhatsApp 发送",
+"note": "样稿：Alex 的号码尚未接入，WhatsApp 会询问发送对象。",
+"msg.bonjour": "你好 Alex，我想订购：",
+"msg.total": "合计：",
+"msg.prenom": "名字：",
+"msg.ville": "城市：",
+"toast.ajoute": "已加入 {nom}",
+"langue": "语言"
+}
+};
+const LOCALES = { fr: "fr-FR", en: "en-GB", es: "es-ES", ar: "ar-u-nu-latn", ru: "ru-RU", zh: "zh-CN" };
+const POLICES = {
+  ar: "family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;700",
+  ru: "family=Playfair+Display:ital,wght@0,400;0,600;1,400",
+  zh: "family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500;700",
+};
+// Langues retirées pour l'instant (choix de Patrick, 2026-11-30) : le site reste en français.
+// Pour les remettre : passer LANGUES_ACTIVES à true (le menu réapparaît en haut à droite).
+const LANGUES_ACTIVES = false;
+let langue = "fr";
+if (LANGUES_ACTIVES) try { const l = localStorage.getItem("langue"); if (l && TEXTES[l]) langue = l; } catch (e) {}
+if (LANGUES_ACTIVES) document.getElementById("langue").hidden = false;
+const t = (k, v = {}) => (TEXTES[langue][k] ?? TEXTES.fr[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
+const typeDe = p => t("type." + p.type);
+const qualiteDe = q => t("q." + q);
+function traduit() {
+  document.documentElement.lang = langue;
+  document.documentElement.dir = langue === "ar" ? "rtl" : "ltr";
+  if (POLICES[langue] && !document.getElementById("police-" + langue)) {
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.id = "police-" + langue;
+    l.href = "https://fonts.googleapis.com/css2?" + POLICES[langue] + "&display=swap"; document.head.append(l);
+  }
+  document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = t(el.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t(el.dataset.tp));
+  document.querySelectorAll("[data-ta]").forEach(el => el.setAttribute("aria-label", t(el.dataset.ta)));
+  const sel = document.getElementById("langue"); if (sel) sel.value = langue;
+}
+
+/* Teinte de la maquette */
+document.querySelectorAll(".maquette [data-a]").forEach(b => b.addEventListener("click", () => {
+  document.documentElement.dataset.ambiance = b.dataset.a;
+  document.querySelectorAll(".maquette [data-a]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  try { localStorage.setItem("ambiance", b.dataset.a); } catch (e) {}
+}));
+try { const a = localStorage.getItem("ambiance"); if (a) document.querySelector(`.maquette [data-a="${a}"]`)?.click(); } catch (e) {}
+
+/* Accueil : le flacon suit la souris */
+const fa = $("#flacon-accueil");
+if (!calme) addEventListener("pointermove", e => {
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  fa.style.transform = `rotateY(${x * 40}deg) rotateX(${-y * 10}deg) rotateZ(${x * 4}deg)`;
+});
+
+/* Défilé : un écran par parfum, le flacon fait un quart de tour pour changer */
+const defile = $("#defile"), flacon = $("#flacon"), geant = $("#nom-geant"), compteur = $("#compteur");
+defile.style.height = (DEFILE.length * 90 + 20) + "svh";
+DEFILE.forEach(() => compteur.append(document.createElement("span")));
+DEFILE.forEach(p => { const i = new Image(); i.src = `${src(p)}`; });
+let affiche = -1;
+function montre(i) {
+  if (i === affiche) return;
+  affiche = i;
+  const p = DEFILE[i];
+  flacon.src = `${src(p)}`;
+  flacon.alt = `Flacon 1001 ${p.nom}`;
+  geant.textContent = p.nom;
+  $("#f-nom").textContent = "1001 " + p.nom;
+  $("#f-type").textContent = typeDe(p) + " · " + t("mixte");
+  $("#f-ajout").dataset.id = p.id;
+  majChoix($("#f-choix"));
+  defile.style.setProperty("--teinte", p.teinte);
+  [...compteur.children].forEach((s, k) => s.classList.toggle("actif", k === i));
+}
+const doux = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function tourne() {
+  const r = defile.getBoundingClientRect();
+  const course = r.height - innerHeight;
+  const p = Math.min(Math.max(-r.top / course, 0), .9999) * DEFILE.length;
+  if (window.flacon3D) {
+    // 3D : on lit la face (la caméra s'approche), puis tour complet ; l'angle s'additionne d'un parfum à l'autre.
+    // Pendant le tour, le parfum suivant apparaît en fondu.
+    const i = Math.min(Math.floor(p), DEFILE.length - 1), f = p - i, dernier = i === DEFILE.length - 1;
+    let angle, lift = 0, proche, m = 0;
+    if (f < .55 || dernier) {
+      angle = calme ? 0 : -25 + 50 * (Math.min(f, .55) / .55);
+      proche = doux(Math.min(f, .55) / .55);
+    } else {
+      const t = doux((f - .55) / .45);
+      angle = calme ? 0 : 25 + 310 * t; lift = calme ? 0 : Math.sin(t * Math.PI); proche = 1 - t;
+      m = Math.min(1, Math.max(0, (t - .42) / .16)); m = m * m * (3 - 2 * m);
+    }
+    const suivant = dernier ? i : i + 1;
+    montre(m < .5 ? i : suivant);
+    window.flacon3D.maj(i, suivant, m, (angle + i * 360) * Math.PI / 180, lift, proche);
+    return;
+  }
+  let i = Math.floor(p), f = p - i, angle, montrer = i;
+  if (calme || f < .62 || i === DEFILE.length - 1) {
+    angle = calme ? 0 : -14 + 28 * (Math.min(f, .62) / .62);
+  } else if (f < .81) {
+    angle = 14 + 76 * doux((f - .62) / .19);
+  } else {
+    montrer = i + 1;
+    angle = -90 + 76 * doux((f - .81) / .19);
+  }
+  montre(montrer);
+  const tilt = Math.sin(p * Math.PI) * 3;
+  flacon.style.transform = `rotateY(${angle}deg) rotateZ(${tilt}deg)`;
+  geant.style.opacity = 1 - Math.min(Math.abs(angle) / 90, 1) * .8;
+}
+addEventListener("scroll", () => requestAnimationFrame(tourne), { passive: true });
+addEventListener("resize", tourne);
+tourne();
+
+/* Collection : chaque flacon pivote sous la souris */
+const grille = $("#grille");
+PARFUMS.forEach(p => {
+  const c = document.createElement("article");
+  c.className = "carte";
+  c.innerHTML = `
+    <div class="vitrine${p.ambiance ? " ambiance" : ""}"><img src="${src(p)}" alt="Flacon 1001 ${p.nom}" loading="lazy"></div>
+    <div class="infos"><div><h3>${p.nom}</h3><div class="type"><span class="type-nom" data-type="${p.type}"></span> · <span data-t="des"></span> <span class="prix-des"></span></div></div></div>
+    <div class="choix" data-ml="12" data-q="premium">
+      <div class="puces" role="group" data-ta="contenance">${TAILLES.map(m => `<button class="puce" type="button" data-set-ml="${m}">${m} <span data-t="ml">ml</span></button>`).join("")}</div>
+      <div class="puces" role="group" data-ta="qualite">${Object.keys(QUALITES).map(k => `<button class="puce" type="button" data-set-q="${k}" data-t="q.${k}"></button>`).join("")}</div>
+      <div class="bas-carte"><span class="prix prix-var"></span><button class="ajout" type="button" data-id="${p.id}">Ajouter</button></div>
+    </div>`;
+  const v = c.querySelector(".vitrine");
+  if (!calme) {
+    v.addEventListener("pointermove", e => {
+      const b = v.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+      v.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 12}deg)`;
+      v.firstElementChild.style.transform = `translateZ(30px) rotateY(${x * 30}deg)`;
+    });
+    v.addEventListener("pointerleave", () => { v.style.transform = ""; v.firstElementChild.style.transform = ""; });
+  }
+  grille.append(c);
+});
+
+/* Commande WhatsApp */
+try { JSON.parse(localStorage.getItem("commande-v2") || "[]").forEach(([k, n]) => { const v = lit(k); if (v.p && GRILLE[v.q] && GRILLE[v.q][v.ml]) panier.set(k, n); }); } catch (e) {}
+const garde = () => { try { localStorage.setItem("commande-v2", JSON.stringify([...panier])); } catch (e) {} };
+/* Choix de la contenance et de la qualité (fiche du défilé et cartes de la collection) */
+function majChoix(c) {
+  const ml = +c.dataset.ml, q = c.dataset.q;
+  c.querySelectorAll("[data-set-ml]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.setMl === ml));
+  c.querySelectorAll("[data-set-q]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setQ === q));
+  c.querySelector(".prix-var").textContent = euros(prixDe(ml, q));
+  const a = c.querySelector(".ajout[data-id]");
+  if (a && a.dataset.id) { const ok = panier.has(cle(a.dataset.id, ml, q)); a.classList.toggle("fait", ok); a.textContent = t(ok ? "ajoute" : "ajouter"); }
+}
+const toast = $("#toast");
+let minuteur;
+function dit(t) { toast.textContent = t; toast.classList.add("vu"); clearTimeout(minuteur); minuteur = setTimeout(() => toast.classList.remove("vu"), 1800); }
+
+function message() {
+  const lignes = [...panier].map(([k, n]) => { const { p, ml, q } = lit(k); return `- ${n} × 1001 ${p.nom}, ${ml} ${t("ml")} ${qualiteDe(q)} (${euros(prixDe(ml, q) * n)})`; });
+  const total = [...panier].reduce((s, [k, n]) => { const { ml, q } = lit(k); return s + prixDe(ml, q) * n; }, 0);
+  const qui = [$("#prenom").value.trim() && t("msg.prenom") + " " + $("#prenom").value.trim(), $("#ville").value.trim() && t("msg.ville") + " " + $("#ville").value.trim()].filter(Boolean);
+  return { total, texte: [t("msg.bonjour"), ...lignes, `${t("msg.total")} ${euros(total)}`, ...qui].join("\n") };
+}
+function rafraichit() {
+  const n = [...panier.values()].reduce((a, b) => a + b, 0);
+  $("#nb").textContent = n;
+  const liste = $("#liste");
+  liste.innerHTML = n ? "" : `<p class="vide">${t("vide")}</p>`;
+  panier.forEach((q, k) => {
+    const { p, ml, q: qual } = lit(k);
+    const d = document.createElement("div");
+    d.className = "article";
+    d.innerHTML = `<img src="${src(p)}" alt=""><div><strong>${p.nom}</strong><small>${nomVariante(ml, qual)} · ${euros(prixDe(ml, qual))}</small></div>
+      <div class="qte"><button type="button" aria-label="Enlever un ${p.nom}" data-moins="${k}">−</button><span>${q}</span><button type="button" aria-label="Ajouter un ${p.nom}" data-plus="${k}">+</button></div>`;
+    liste.append(d);
+  });
+  const m = message();
+  $("#total").textContent = euros(m.total);
+  $("#apercu").textContent = n ? m.texte : t("apercu");
+  $("#apercu").hidden = false;
+  const env = $("#envoyer");
+  env.href = n ? "https://wa.me/33685352223?text=" + encodeURIComponent(m.texte) : "#";
+  env.style.opacity = n ? 1 : .4;
+  env.setAttribute("aria-disabled", !n);
+  document.querySelectorAll(".choix[data-ml]").forEach(c => majChoix(c));
+  garde();
+}
+function ajoute(id, ml, q) {
+  const k = cle(id, ml, q);
+  panier.set(k, (panier.get(k) || 0) + 1); rafraichit();
+  dit(t("toast.ajoute", { nom: `1001 ${PARFUMS.find(p => p.id === id).nom}, ${ml} ${t("ml")} ${qualiteDe(q)}` }));
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest(".choix[data-ml]");
+  const bm = e.target.closest("[data-set-ml]"), bq = e.target.closest("[data-set-q]");
+  if (c && bm) { c.dataset.ml = bm.dataset.setMl; majChoix(c); }
+  if (c && bq) { c.dataset.q = bq.dataset.setQ; majChoix(c); }
+  const a = e.target.closest(".ajout[data-id]");
+  if (a) { const ch = a.closest(".choix[data-ml]"); ajoute(a.dataset.id, +ch.dataset.ml, ch.dataset.q); }
+  const plus = e.target.closest("[data-plus]"); if (plus) { panier.set(plus.dataset.plus, panier.get(plus.dataset.plus) + 1); rafraichit(); }
+  const moins = e.target.closest("[data-moins]");
+  if (moins) { const k = moins.dataset.moins, q = panier.get(k) - 1; q ? panier.set(k, q) : panier.delete(k); rafraichit(); }
+});
+$("#envoyer").addEventListener("click", e => { if (!panier.size) e.preventDefault(); });
+["#prenom", "#ville"].forEach(s => $(s).addEventListener("input", rafraichit));
+const ouvre = o => { $("#panier").classList.toggle("ouvert", o); $("#voile").classList.toggle("ouvert", o); $("#panier").setAttribute("aria-hidden", !o); };
+$("#ouvrir-panier").addEventListener("click", () => ouvre(true));
+$("#fermer").addEventListener("click", () => ouvre(false));
+$("#voile").addEventListener("click", () => ouvre(false));
+addEventListener("keydown", e => e.key === "Escape" && ouvre(false));
+/* Changer de langue : textes, prix, cartes, fiche du défilé et panier */
+function langueAppliquee() {
+  traduit();
+  const min = Math.min(...Object.values(GRILLE).flatMap(o => Object.values(o)));
+  $("#des-prix").textContent = euros(min);
+  document.querySelectorAll(".prix-des").forEach(el => el.textContent = euros(prixDe(6, "standard")));
+  document.querySelectorAll(".type-nom").forEach(el => el.textContent = t("type." + el.dataset.type));
+  affiche = -1; tourne();
+  rafraichit();
+}
+$("#langue").addEventListener("change", e => {
+  langue = e.target.value;
+  try { localStorage.setItem("langue", langue); } catch (er) {}
+  langueAppliquee();
+});
+langueAppliquee();
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+/* Flacons en vraie 3D (accueil + défilé).
+   Le flacon est fait des photos d'Alex (img/etiquettes, préparées par scripts/etiquettes_3d.py) :
+   le corps (col, étiquette, fond) et le bouchon sont dépliés tout autour et tournent d'un bloc,
+   face et dos. Le verre clair est transparent.
+   - Accueil : My Oud tourne tout seul, on peut le faire tourner au doigt ou à la souris.
+   - Défilé : le flacon tourne en continu avec le défilement.
+   Si la 3D ne démarre pas ou plante (vieux téléphone, mémoire), les images d'origine reviennent. */
+import * as THREE from "three";
+
+const petitEcran = matchMedia("(max-width: 640px)").matches;
+const PR = Math.min(devicePixelRatio, petitEcran ? 1.5 : 2);
+const H = 4, R = 0.5, Y = f => H / 2 - f * H, BAS = -H / 2;
+
+/* ---------- outils communs ---------- */
+function studio() {
+  // Studio photo : fond chaud et grandes boîtes à lumière blanches, pour des reflets dorés francs
+  const s = new THREE.Scene();
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true }));
+  const pos = dome.geometry.attributes.position, cols = [];
+  const haut = new THREE.Color(0xfff6e8), milieu = new THREE.Color(0x8a7458), bas = new THREE.Color(0x2a2118), c = new THREE.Color();
+  for (let k = 0; k < pos.count; k++) {
+    const y = pos.getY(k) / 20;
+    if (y > 0) c.copy(milieu).lerp(haut, Math.pow(y, .7)); else c.copy(milieu).lerp(bas, Math.pow(-y, .6));
+    cols.push(c.r, c.g, c.b);
+  }
+  dome.geometry.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3)); s.add(dome);
+  const boite = (w, h, x, y, z, f) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(f, f, f * .96), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+  };
+  boite(4, 14, -9, 1, 4, 6); boite(3, 14, 9, 1, 3, 4); boite(10, 3, 0, 9, 2, 3); boite(3, 10, 2, 0, -10, 2.5);
+  return s;
+}
+
+function monteRendu(canvas, transparent) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: transparent, powerPreference: "high-performance" });
+  renderer.setPixelRatio(PR);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(studio(), 0.02).texture; pmrem.dispose();
+  const cle = new THREE.DirectionalLight(0xfff1dc, 2.4); cle.position.set(4, 6, 7); scene.add(cle);
+  const contre = new THREE.DirectionalLight(0xffffff, 1.6); contre.position.set(-6, 3, -5); scene.add(contre);
+  scene.add(new THREE.AmbientLight(0xffffff, .25));
+  return { renderer, scene, camera: new THREE.PerspectiveCamera(26, 1, 0.1, 100) };
+}
+
+function ombreDouce() {
+  const oc = document.createElement("canvas"); oc.width = oc.height = 256;
+  const og = oc.getContext("2d"), grad = og.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0, "rgba(29,26,22,.5)"); grad.addColorStop(.45, "rgba(29,26,22,.18)"); grad.addColorStop(1, "rgba(29,26,22,0)");
+  og.fillStyle = grad; og.fillRect(0, 0, 256, 256);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(oc), transparent: true, depthWrite: false, toneMapped: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = BAS - .01; return m;
+}
+
+function fabriqueFlacon() {
+  // groupe : penche et flotte ; tourneur : tout le flacon (bouchon, verre, étiquette) qui tourne d'un bloc
+  const g = new THREE.Group(), tourneur = new THREE.Group(); g.add(tourneur);
+  const yC = Y(.283), hC = yC - BAS, yB0 = Y(.025), hB = yB0 - yC;
+  const DEBUT = Math.PI * 1.5;  // face de l'étiquette (u = 0,25) vers la caméra
+  // Deux « peaux » superposées (parfum actuel, parfum suivant) pour un fondu pendant le tour
+  const peau = ordre => {
+    const geoC = new THREE.CylinderGeometry(R, R, hC, 160, 1, true, DEBUT, Math.PI * 2);
+    const dedans = new THREE.Mesh(geoC, new THREE.MeshBasicMaterial({ transparent: true, side: THREE.BackSide, depthWrite: false, color: 0xb8b0a4, toneMapped: false }));
+    const dehors = new THREE.Mesh(geoC, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }));
+    const bouchon = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, hB, 160, 1, true, DEBUT, Math.PI * 2), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false }));
+    dedans.position.y = dehors.position.y = BAS + hC / 2; bouchon.position.y = yC + hB / 2;
+    dedans.renderOrder = 1 + ordre; dehors.renderOrder = 3 + ordre; bouchon.renderOrder = 6 + ordre;
+    tourneur.add(dedans, dehors, bouchon);
+    return { dedans, dehors, bouchon, e: null };
+  };
+  const peaux = [peau(0), peau(1)];
+  const fondVerre = new THREE.Mesh(new THREE.CircleGeometry(R - .01, 96), new THREE.MeshBasicMaterial({ color: 0xece4d6, transparent: true, opacity: .55, toneMapped: false, depthWrite: false }));
+  fondVerre.rotation.x = -Math.PI / 2; fondVerre.position.y = BAS + .004; fondVerre.renderOrder = 0; tourneur.add(fondVerre);
+  // dessus du bouchon : léger arrondi et disque doré
+  const dessusCanvas = document.createElement("canvas"); dessusCanvas.width = dessusCanvas.height = 256;
+  const dessusTex = new THREE.CanvasTexture(dessusCanvas); dessusTex.colorSpace = THREE.SRGBColorSpace;
+  const arrondi = new THREE.Mesh(new THREE.LatheGeometry([0, .25, .55, .8, 1].map(t => new THREE.Vector2(1 - .06 * (1 - Math.cos(t * Math.PI / 2)), yB0 + (Y(0) - yB0) * Math.sin(t * Math.PI / 2))).concat([new THREE.Vector2(.93, Y(0))]), 128),
+    new THREE.MeshBasicMaterial({ toneMapped: false, side: THREE.DoubleSide }));
+  const dessus = new THREE.Mesh(new THREE.CircleGeometry(.935, 96), new THREE.MeshBasicMaterial({ map: dessusTex, toneMapped: false }));
+  dessus.rotation.x = -Math.PI / 2; dessus.position.y = Y(0) + .001;
+  arrondi.renderOrder = dessus.renderOrder = 8; tourneur.add(arrondi, dessus);
+  let dessusPour = null;
+  const peintDessus = c => {
+    const g2 = dessusCanvas.getContext("2d");
+    const clair = c.clone().lerp(new THREE.Color(0xfff2c4), .55).getStyle(), fonce = c.clone().multiplyScalar(.7).getStyle();
+    const d = g2.createRadialGradient(110, 100, 10, 128, 128, 128);
+    d.addColorStop(0, clair); d.addColorStop(.7, c.getStyle()); d.addColorStop(1, fonce);
+    g2.fillStyle = d; g2.fillRect(0, 0, 256, 256); dessusTex.needsUpdate = true;
+    arrondi.material.color.copy(c.clone().lerp(new THREE.Color(0xffe7a8), .25));
+  };
+  const habille = (p, e) => {
+    if (p.e === e) return; p.e = e;
+    for (const m of [p.dedans, p.dehors]) { m.material.map = e.corps; m.material.needsUpdate = true; }
+    p.bouchon.material.map = e.bouchon; p.bouchon.material.needsUpdate = true;
+  };
+  // a : parfum actuel, b : suivant, m : 0 → 1 pendant le fondu
+  const pose = (a, b, m = 0) => {
+    habille(peaux[0], a); habille(peaux[1], b);
+    const [pa, pb] = peaux;
+    for (const x of [pa.dedans, pa.dehors, pa.bouchon]) { x.material.opacity = 1 - m; x.visible = m < .999; }
+    for (const x of [pb.dedans, pb.dehors, pb.bouchon]) { x.material.opacity = m; x.visible = m > .001; }
+    const r = R * (a.info.capRayon * (1 - m) + b.info.capRayon * m);
+    for (const p of peaux) p.bouchon.scale.set(r, 1, r);
+    arrondi.scale.set(r, 1, r); dessus.scale.set(r, r, 1);  // le disque est couché : ses axes sont x et y
+    const cible = m < .5 ? a : b;
+    if (dessusPour !== cible) { dessusPour = cible; peintDessus(new THREE.Color(cible.info.capDessus)); }
+  };
+  return { groupe: g, tourneur, pose };
+}
+
+/* Étiquettes : face nette préparée, imprimée sur une moitié de flacon, bords fondus, filet doré au raccord */
+const charge = u => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = u; });
+async function prepare(p, info) {
+  const [imgCorps, imgBouchon] = await Promise.all([charge(`img/etiquettes/${p.id}-corps.webp`), charge(`img/etiquettes/${p.id}-bouchon.jpg`)]);
+  const texture = img => {
+    const reduc = petitEcran ? Math.min(1, 1300 / img.height) : 1;  // moins de mémoire sur téléphone
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * reduc); c.height = Math.round(img.height * reduc);
+    const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  };
+  return { corps: texture(imgCorps), bouchon: texture(imgBouchon), info };
+}
+
+// Si le contexte WebGL est perdu (mémoire du téléphone), on revient aux images
+function surveille(renderer, retour) {
+  renderer.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); renderer.setAnimationLoop(null); retour(); });
+}
+function quandVisible(el, f) { let v = true; new IntersectionObserver(([e]) => v = e.isIntersecting).observe(el); return () => v; }
+
+let sx = 0, sy = 0;
+addEventListener("pointermove", e => { sx = e.clientX / innerWidth - .5; sy = e.clientY / innerHeight - .5; }, { passive: true });
+
+/* ---------- chargement ---------- */
+await Promise.race([Promise.all([document.fonts.load('italic 400 80px "Bodoni Moda"')]), new Promise(r => setTimeout(r, 2500))]);
+const infos = await (await fetch("img/etiquettes/infos.json")).json();
+const etiquettes = await Promise.all(DEFILE.map(p => prepare(p, infos[p.id])));
+const parId = id => etiquettes[DEFILE.findIndex(p => p.id === id)];
+
+/* ---------- accueil : My Oud qui tourne, à faire tourner soi-même ---------- */
+try {
+  const scene3 = document.querySelector("#scene-accueil"), img = scene3.querySelector("#flacon-accueil");
+  const canvas = document.createElement("canvas");
+  canvas.className = "trois-d-accueil"; canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "Flacon roll-on 1001 My Oud en 3D, à faire tourner");
+  const { renderer, scene, camera } = monteRendu(canvas, true);
+  const f = fabriqueFlacon(); scene.add(f.groupe); scene.add(ombreDouce());
+  const e = parId("my-oud"); f.pose(e, e, 0);
+  scene3.prepend(canvas); scene3.classList.add("en-3d");
+  surveille(renderer, () => { canvas.remove(); scene3.classList.remove("en-3d"); });
+  const cadre = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    camera.position.set(0, 3.1, 11.2); camera.lookAt(0, -.15, 0);
+  };
+  new ResizeObserver(cadre).observe(canvas); cadre();
+  // tourne tout seul ; au doigt ou à la souris, on le lance (avec de l'élan)
+  let angle = -.4, vitesse = 0, tient = false, dernierX = 0, dernierT = 0, cxs = 0, cys = 0;
+  canvas.addEventListener("pointerdown", ev => { tient = true; dernierX = ev.clientX; dernierT = performance.now(); vitesse = 0; canvas.setPointerCapture(ev.pointerId); canvas.classList.add("tient"); });
+  canvas.addEventListener("pointermove", ev => {
+    if (!tient) return;
+    const now = performance.now(), dx = ev.clientX - dernierX;
+    angle += dx * .012; vitesse = dx * .012 / Math.max(8, now - dernierT) * 16;
+    dernierX = ev.clientX; dernierT = now;
+  });
+  const lache = () => { tient = false; canvas.classList.remove("tient"); };
+  canvas.addEventListener("pointerup", lache); canvas.addEventListener("pointercancel", lache);
+  const visible = quandVisible(scene3), horloge = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(horloge.getDelta(), .05), t = horloge.elapsedTime;
+    if (!visible()) return;
+    if (!tient) { vitesse *= .95; angle += vitesse + (calme ? 0 : dt * .45); }
+    cxs += (sx - cxs) * .05; cys += (sy - cys) * .05;
+    const flotte = calme ? 0 : Math.sin(t * 1.1) * .07;
+    f.groupe.rotation.set(cys * .08, 0, -cxs * .04);
+    f.tourneur.rotation.y = angle + cxs * .3;
+    f.groupe.position.y = flotte;
+    renderer.render(scene, camera);
+  });
+} catch (err) { console.warn("Accueil 3D indisponible", err); }
+
+/* ---------- défilé : le flacon tourne en continu avec le défilement ---------- */
+try {
+  const section = document.querySelector("#defile"), collant = section.querySelector(".collant");
+  const canvas = document.createElement("canvas");
+  canvas.className = "trois-d"; canvas.setAttribute("aria-hidden", "true");
+  const { renderer, scene, camera } = monteRendu(canvas, false);
+  const f = fabriqueFlacon(); scene.add(f.groupe);
+  const ombre = ombreDouce(); scene.add(ombre);
+
+  // fond : couleur de la section et nom en très grand (le verre le déforme quand il passe derrière)
+  const fondCanvas = document.createElement("canvas"), fondG = fondCanvas.getContext("2d");
+  const fondTex = new THREE.CanvasTexture(fondCanvas); fondTex.colorSpace = THREE.SRGBColorSpace;
+  const decor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: fondTex, toneMapped: false }));
+  decor.position.z = -5; scene.add(decor);
+  let nomFond = "";
+  const dessineFond = nom => {
+    nomFond = nom;
+    const w = petitEcran ? 1024 : 2048, h = Math.round(w / Math.max(.4, decor.scale.x / decor.scale.y));
+    if (fondCanvas.width !== w || fondCanvas.height !== h) { fondCanvas.width = w; fondCanvas.height = h; fondTex.dispose(); }
+    fondG.fillStyle = "#fff"; fondG.fillRect(0, 0, w, h);
+    // le fond est 2,6 fois plus grand que l'écran (pour couvrir quand la caméra bouge) : texte à l'échelle
+    let taille = w * .095; fondG.font = `italic 400 ${taille}px "Bodoni Moda", serif`;
+    const m = fondG.measureText(nom).width; if (m > w * .4) { taille *= w * .4 / m; fondG.font = `italic 400 ${taille}px "Bodoni Moda", serif`; }
+    fondG.fillStyle = "rgba(29,26,22,.05)"; fondG.textAlign = "center"; fondG.textBaseline = "middle";
+    fondG.fillText(nom, w / 2, h * .47);
+    fondTex.needsUpdate = true;
+  };
+
+  collant.insertBefore(canvas, collant.querySelector(".fiche"));
+  const teinte = new THREE.Color(DEFILE[0].teinte), teinteCible = teinte.clone();
+  decor.material.color.copy(teinte);
+  let base = { y: 3.2, z: 13.2, regard: 0 };
+  const cadre = () => {
+    const w = collant.clientWidth, h = collant.clientHeight, petit = w < 640;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    base = petit ? { y: 1.9, z: 20, regard: -1.15 } : { y: 3.2, z: 13.2, regard: 0 };
+    const d = base.z + 5, vh = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2.6;
+    decor.scale.set(vh * camera.aspect, vh, 1); decor.position.y = base.regard - 1.2;
+    decor.lookAt(0, base.y, base.z);
+    if (nomFond) dessineFond(nomFond);
+  };
+  addEventListener("resize", cadre); cadre();
+
+  let actuel = -1, premier = true, cxs = 0, cys = 0;
+  const cible = { a: 0, lift: 0, proche: 0 }, etat = { a: 0, lift: 0, proche: 0 };
+  window.flacon3D = {
+    maj(i, suivant, m, a, lift, proche) {
+      f.pose(etiquettes[i], etiquettes[suivant], m);
+      const vu = m < .5 ? i : suivant;
+      if (vu !== actuel) { actuel = vu; teinteCible.set(DEFILE[vu].teinte); dessineFond(DEFILE[vu].nom); }
+      cible.a = a; cible.lift = lift; cible.proche = proche;
+      if (premier) { premier = false; Object.assign(etat, cible); teinte.copy(teinteCible); }
+    }
+  };
+  const retour = () => { window.flacon3D = null; canvas.remove(); section.classList.remove("en-3d"); tourne(); };
+  surveille(renderer, retour);
+  section.classList.add("en-3d");
+  tourne();
+
+  const visible = quandVisible(section), horloge = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    if (!visible()) return;
+    const t = horloge.getElapsedTime(), k = calme ? 1 : .14;
+    etat.a += (cible.a - etat.a) * k; etat.lift += (cible.lift - etat.lift) * k; etat.proche += (cible.proche - etat.proche) * k;
+    cxs += (sx - cxs) * .06; cys += (sy - cys) * .06;
+    teinte.lerp(teinteCible, .08); decor.material.color.copy(teinte);
+    const flotte = calme ? 0 : Math.sin(t * 1.2) * .045;
+    f.groupe.rotation.set(cys * .06 + etat.lift * .1, 0, etat.lift * .12 - cxs * .03);
+    f.tourneur.rotation.y = etat.a + cxs * .45;
+    f.groupe.position.y = etat.lift * .3 + flotte;
+    ombre.scale.setScalar(1 - etat.lift * .22 - flotte);
+    ombre.material.opacity = 1 - etat.lift * .4;
+    // caméra : s'approche de l'étiquette quand on la lit, recule et tourne un peu pendant le tour
+    const z = base.z * (1 - etat.proche * .14) + etat.lift * .8, orbite = etat.lift * .3 + cxs * .2;
+    camera.position.set(Math.sin(orbite) * z * .12, base.y + etat.proche * .25 - etat.lift * .2, z);
+    camera.lookAt(0, base.regard + etat.proche * .2, 0);
+    renderer.render(scene, camera);
+  });
+} catch (err) { console.warn("Défilé 3D indisponible", err); window.flacon3D = null; tourne(); }
+</script>
