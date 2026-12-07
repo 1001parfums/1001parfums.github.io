@@ -289,11 +289,11 @@ footer .large { display: flex; flex-wrap: wrap; justify-content: space-between; 
     <div class="fiche" aria-live="polite">
       <div class="petit-titre" id="f-type">Roll-on parfum · Mixte</div>
       <h3 id="f-nom">1001 My Oud</h3>
-      <div class="choix" id="f-choix" data-ml="12" data-q="premium">
+      <div class="choix" id="f-choix" data-ml="6" data-q="standard">
         <div class="puces" role="group" aria-label="Contenance" data-ta="contenance"><button class="puce" type="button" data-set-ml="6">6 <span data-t="ml">ml</span></button><button class="puce" type="button" data-set-ml="12">12 <span data-t="ml">ml</span></button><button class="puce" type="button" data-set-ml="25">25 <span data-t="ml">ml</span></button></div>
         <div class="puces" role="group" aria-label="Qualité" data-ta="qualite"><button class="puce" type="button" data-set-q="standard" data-t="q.standard">Standard</button><button class="puce" type="button" data-set-q="premium" data-t="q.premium">Premium</button></div>
         <div class="ligne">
-          <span class="prix prix-var" id="f-prix">19,99 €</span>
+          <span class="prix prix-var" id="f-prix">4,99 €</span>
           <button class="ajout" type="button" id="f-ajout">Ajouter</button>
         </div>
       </div>
@@ -806,7 +806,7 @@ PARFUMS.forEach(p => {
   c.innerHTML = `
     <div class="vitrine${p.ambiance ? " ambiance" : ""}"><img src="${src(p)}" alt="Flacon 1001 ${p.nom}" loading="lazy"></div>
     <div class="infos"><div><h3>${p.nom}</h3><div class="type"><span class="type-nom" data-type="${p.type}"></span> · <span data-t="des"></span> <span class="prix-des"></span></div></div></div>
-    <div class="choix" data-ml="12" data-q="premium">
+    <div class="choix" data-ml="6" data-q="standard">
       <div class="puces" role="group" data-ta="contenance">${TAILLES.map(m => `<button class="puce" type="button" data-set-ml="${m}">${m} <span data-t="ml">ml</span></button>`).join("")}</div>
       <div class="puces" role="group" data-ta="qualite">${Object.keys(QUALITES).map(k => `<button class="puce" type="button" data-set-q="${k}" data-t="q.${k}"></button>`).join("")}</div>
       <div class="bas-carte"><span class="prix prix-var"></span><button class="ajout" type="button" data-id="${p.id}">Ajouter</button></div>
