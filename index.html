@@ -7,7 +7,13 @@
 <meta property="og:image" content="img/my-oud.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- Vitesse : la page s'affiche sans attendre les polices ; le flacon d'accueil et la 3D partent en premier -->
+<link rel="preload" as="image" href="img/my-oud.webp" fetchpriority="high">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;700&display=swap"></noscript>
 <style>
 /* Mise en page : un flacon au centre de tout. Accueil qui suit la souris, défilé où le flacon tourne au scroll, collection, commande WhatsApp. */
 :root {
@@ -30,6 +36,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
+  margin: 0;  /* sans ça, 8 px de bord blanc autour de toutes les sections (surtout visible sur téléphone) */
   background: var(--fond); color: var(--encre);
   font: 16px/1.6 var(--texte);
   -webkit-font-smoothing: antialiased;
@@ -188,6 +195,46 @@ section.bloc { padding-block: 88px; }
   transition: background .2s, color .2s;
 }
 .ajout:hover, .ajout.fait { background: var(--encre); color: var(--fond); }
+.glisse, .pages { display: none; }
+.une-qualite [data-ta="qualite"] { display: none; }
+
+/* Téléphone : la collection en pages de 4 petits blocs (2 × 2) qu'on fait glisser vers la droite.
+   Les colonnes laissent dépasser un bout de la page suivante pour montrer qu'il y a une suite. */
+@media (max-width: 640px) {
+  #collection { padding-block: 56px 40px; }
+  #collection .titre-bloc { margin-bottom: 18px; }
+  #collection .titre-bloc p[data-t="collection.p"] { display: none; }
+  .glisse { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--encre-douce); margin: 0; }
+  .glisse::after { content: "→"; font-size: 16px; color: var(--or); animation: pousse 1.6s ease-in-out infinite; }
+  @keyframes pousse { 50% { translate: 5px 0; } }
+  .grille {
+    --g: 12px; position: relative;
+    grid-template-columns: none; grid-template-rows: auto auto; grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--g) - 26px) / 2);
+    gap: 18px var(--g);
+    margin-inline: -16px; padding: 2px 16px 6px; scroll-padding-inline: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .grille::-webkit-scrollbar { display: none; }
+  .grille::after { content: ""; grid-row: 1 / span 2; }  /* place pour aligner la dernière page */
+  .carte:nth-child(4n + 1) { scroll-snap-align: start; scroll-snap-stop: always; }
+  .carte { gap: 8px; align-content: start; }
+  .carte .vitrine { aspect-ratio: 1; border-radius: 14px; }
+  .carte .vitrine:not(.ambiance) img { inset: 4% 0; height: 92%; }
+  .carte .infos { min-height: 0; }
+  .carte h3 { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .carte .type { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .carte .infos > div { min-width: 0; }
+  .carte .choix { gap: 5px; }
+  .carte .puces { flex-wrap: nowrap; gap: 4px; }
+  .carte .puce { flex: 1; padding: 5px 0; font-size: 11px; text-align: center; white-space: nowrap; }
+  .carte .bas-carte .prix { font-size: 15px; }
+  .carte .ajout { padding: 6px 12px; font-size: 12px; }
+  .pages { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .pages button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--ligne); transition: width .3s, background .3s; }
+  .pages button[aria-current="true"] { width: 22px; background: var(--or); }
+}
 
 /* Comment commander */
 .etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px; counter-reset: e; }
@@ -195,6 +242,15 @@ section.bloc { padding-block: 88px; }
 .etape::before { counter-increment: e; content: counter(e); font-family: var(--display); font-size: 40px; line-height: 1; color: var(--or); }
 .etape h3 { margin: 10px 0 6px; font-size: 18px; }
 .etape p { margin: 0; color: var(--encre-douce); }
+@media (max-width: 640px) {
+  /* Téléphone : étapes compactes, le chiffre à gauche du texte */
+  section.bloc { padding-block: 56px; }
+  .etapes { gap: 14px; }
+  .etape { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; padding-top: 12px; }
+  .etape::before { grid-row: span 2; font-size: 32px; }
+  .etape h3 { margin: 2px 0 2px; font-size: 16px; }
+  .etape p { font-size: 14px; line-height: 1.5; }
+}
 
 footer { border-top: 1px solid var(--ligne); padding-block: 40px; font-size: 14px; color: var(--encre-douce); }
 footer .large { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
@@ -269,13 +325,13 @@ footer .large { display: flex; flex-wrap: wrap; justify-content: space-between; 
       <a class="btn" href="#defile" data-t="hero.btn">Découvrir les parfums ↓</a>
     </div>
     <div class="scene" id="scene-accueil">
-      <img class="flacon-accueil" id="flacon-accueil" src="img/my-oud.png" alt="Flacon roll-on 1001 My Oud">
+      <img class="flacon-accueil" id="flacon-accueil" src="img/my-oud.webp" fetchpriority="high" alt="Flacon roll-on 1001 My Oud">
       <div class="ombre"></div>
       <div class="astuce" aria-hidden="true" data-t="hero.astuce">Fais-le tourner ↔</div>
     </div>
     <div class="chiffres">
-      <div><strong>9</strong><span data-t="chiffre.parfums">parfums</span></div>
-      <div><strong class="prix" id="des-prix">4,99 €</strong><span data-t="chiffre.prix">le roll-on, dès<br>6, 12 ou 25 ml</span></div>
+      <div><strong id="nb-parfums">8</strong><span data-t="chiffre.parfums">parfums</span></div>
+      <div><strong class="prix" id="des-prix">5,39 €</strong><span data-t="chiffre.prix">le roll-on, dès<br>6, 12 ou 25 ml</span></div>
       <div><strong>1</strong><span data-t="chiffre.message">message WhatsApp<br>pour commander</span></div>
     </div>
   </div>
@@ -285,15 +341,15 @@ footer .large { display: flex; flex-wrap: wrap; justify-content: space-between; 
   <div class="collant">
     <div class="aide" data-t="defile.aide">Fais défiler, le flacon tourne en 3D</div>
     <div class="nom-geant" id="nom-geant" aria-hidden="true">My Oud</div>
-    <div class="scene"><img class="flacon" id="flacon" src="img/my-oud.png" alt=""></div>
+    <div class="scene"><img class="flacon" id="flacon" src="img/my-oud.webp" alt=""></div>
     <div class="fiche" aria-live="polite">
       <div class="petit-titre" id="f-type">Roll-on parfum · Mixte</div>
       <h3 id="f-nom">1001 My Oud</h3>
       <div class="choix" id="f-choix" data-ml="6" data-q="standard">
         <div class="puces" role="group" aria-label="Contenance" data-ta="contenance"><button class="puce" type="button" data-set-ml="6">6 <span data-t="ml">ml</span></button><button class="puce" type="button" data-set-ml="12">12 <span data-t="ml">ml</span></button><button class="puce" type="button" data-set-ml="25">25 <span data-t="ml">ml</span></button></div>
-        <div class="puces" role="group" aria-label="Qualité" data-ta="qualite"><button class="puce" type="button" data-set-q="standard" data-t="q.standard">Standard</button><button class="puce" type="button" data-set-q="premium" data-t="q.premium">Premium</button></div>
+        <div class="puces" role="group" aria-label="Qualité" data-ta="qualite"><button class="puce" type="button" data-set-q="standard" data-t="q.standard">Standard</button></div>
         <div class="ligne">
-          <span class="prix prix-var" id="f-prix">4,99 €</span>
+          <span class="prix prix-var" id="f-prix">5,39 €</span>
           <button class="ajout" type="button" id="f-ajout">Ajouter</button>
         </div>
       </div>
@@ -307,11 +363,13 @@ footer .large { display: flex; flex-wrap: wrap; justify-content: space-between; 
     <div class="titre-bloc">
       <div>
         <div class="petit-titre" data-t="nav.collection">Collection</div>
-        <h2 data-t="collection.h2">Les neuf parfums</h2>
+        <h2 data-t="collection.h2">Tous les parfums</h2>
       </div>
       <p data-t="collection.p">Passe la souris sur un flacon pour le faire pivoter. Ajoute ceux que tu veux, la commande part sur WhatsApp.</p>
+      <p class="glisse" data-t="collection.glisse">Glisse pour voir tous les parfums</p>
     </div>
     <div class="grille" id="grille"></div>
+    <div class="pages" id="pages" role="group" aria-label="Pages de la collection"></div>
   </div>
 </section>
 
@@ -357,7 +415,6 @@ footer .large { display: flex; flex-wrap: wrap; justify-content: space-between; 
 <script>
 const PARFUMS = [
   { id: "my-oud", nom: "My Oud", type: "Roll-on parfum", teinte: "#EDE3D6" },
-  { id: "milano", nom: "Milano", type: "Roll-on parfum", teinte: "#E5EBF2" },
   { id: "sweet-seduction", nom: "Sweet Séduction", type: "Roll-on parfum", teinte: "#F1E1E1" },
   { id: "my-life", nom: "My Life", type: "Roll-on parfum", teinte: "#F6E7EA" },
   { id: "shibam", nom: "Shibam", type: "Roll-on parfum", teinte: "#ECE6D8" },
@@ -366,20 +423,23 @@ const PARFUMS = [
   { id: "elegance", nom: "Élégance", type: "Roll-on parfum", ambiance: true },
   { id: "princesse", nom: "Princesse", type: "Roll-on parfum", ambiance: true },
 ];
-/* Prix par contenance et qualité : grille d'Alex arrondie à ,99 (le 25 ml standard est une proposition).
-   À VALIDER AVEC ALEX. Pour changer un prix, il suffit de modifier ce tableau. */
+/* Prix par contenance. Patrick (2026-12-09) : seulement la qualité standard, 6 ml à 5,39 €.
+   Pour changer un prix, il suffit de modifier ce tableau. Pour remettre le Premium :
+   premium: { 6: 9.99, 12: 19.99, 25: 29.99 } dans GRILLE et premium: "Premium" dans QUALITES. */
 const TAILLES = [6, 12, 25];
-const QUALITES = { standard: "Standard", premium: "Premium" };
+const QUALITES = { standard: "Standard" };
 const GRILLE = {
-  standard: { 6: 4.99, 12: 11.99, 25: 19.99 },
-  premium:  { 6: 9.99, 12: 19.99, 25: 29.99 },
+  standard: { 6: 5.39, 12: 11.99, 25: 19.99 },
 };
+const UNE_QUALITE = Object.keys(QUALITES).length === 1;  // alors on ne montre ni le choix ni le mot « Standard »
+const variante = (ml, q) => [`${ml} ${t("ml")}`, qualiteDe(q)].filter(Boolean).join(" ");
 const prixDe = (ml, q) => GRILLE[q][ml];
 const cle = (id, ml, q) => `${id}|${ml}|${q}`;
 const lit = k => { const [id, ml, q] = k.split("|"); return { p: PARFUMS.find(x => x.id === id), ml: +ml, q }; };
-const nomVariante = (ml, q) => `${ml} ${t("ml")} · ${qualiteDe(q)}`;
+const nomVariante = (ml, q) => [`${ml} ${t("ml")}`, qualiteDe(q)].filter(Boolean).join(" · ");
+if (UNE_QUALITE) document.documentElement.classList.add("une-qualite");
 const panier = new Map();  // commande : clé parfum|contenance|qualité → quantité
-const src = p => `img/${p.id}.${p.ambiance ? "jpg" : "png"}`;
+const src = p => `img/${p.id}.webp`;  // versions légères faites par scripts/images_web.py
 const DEFILE = PARFUMS.filter(p => !p.ambiance);
 const $ = s => document.querySelector(s);
 const euros = n => new Intl.NumberFormat(LOCALES[langue], { style: "currency", currency: "EUR", minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0 }).format(Math.round(n * 100) / 100);
@@ -413,7 +473,8 @@ const TEXTES = {
 "ajouter": "Ajouter",
 "ajoute": "Ajouté ✓",
 "des": "dès",
-"collection.h2": "Les neuf parfums",
+"collection.h2": "Tous les parfums",
+"collection.glisse": "Glisse pour voir tous les parfums",
 "collection.p": "Passe la souris sur un flacon pour le faire pivoter. Ajoute ceux que tu veux, la commande part sur WhatsApp.",
 "commander.kicker": "Commander",
 "commander.h2": "Simple comme un message",
@@ -464,7 +525,8 @@ const TEXTES = {
 "ajouter": "Add",
 "ajoute": "Added ✓",
 "des": "from",
-"collection.h2": "The nine perfumes",
+"collection.h2": "All the perfumes",
+"collection.glisse": "Swipe to see all the perfumes",
 "collection.p": "Hover over a bottle to turn it. Add the ones you like; your order goes out on WhatsApp.",
 "commander.kicker": "Ordering",
 "commander.h2": "As simple as a message",
@@ -515,7 +577,7 @@ const TEXTES = {
 "ajouter": "Añadir",
 "ajoute": "Añadido ✓",
 "des": "desde",
-"collection.h2": "Los nueve perfumes",
+"collection.h2": "Todos los perfumes",
 "collection.p": "Pasa el ratón por un frasco para girarlo. Añade los que quieras; el pedido se envía por WhatsApp.",
 "commander.kicker": "Pedir",
 "commander.h2": "Tan simple como un mensaje",
@@ -566,7 +628,7 @@ const TEXTES = {
 "ajouter": "أضف",
 "ajoute": "أُضيف ✓",
 "des": "ابتداءً من",
-"collection.h2": "العطور التسعة",
+"collection.h2": "كل العطور",
 "collection.p": "مرّر الفأرة على العبوة لتدويرها. أضف ما يعجبك، ويُرسل الطلب عبر واتساب.",
 "commander.kicker": "الطلب",
 "commander.h2": "بسهولة رسالة واحدة",
@@ -617,7 +679,7 @@ const TEXTES = {
 "ajouter": "Добавить",
 "ajoute": "Добавлено ✓",
 "des": "от",
-"collection.h2": "Девять ароматов",
+"collection.h2": "Все ароматы",
 "collection.p": "Наведи курсор на флакон, чтобы повернуть его. Добавляй понравившиеся — заказ уйдёт в WhatsApp.",
 "commander.kicker": "Заказ",
 "commander.h2": "Просто, как сообщение",
@@ -668,7 +730,7 @@ const TEXTES = {
 "ajouter": "加入",
 "ajoute": "已加入 ✓",
 "des": "起价",
-"collection.h2": "九款香水",
+"collection.h2": "全部香水",
 "collection.p": "将鼠标移到瓶子上即可转动。添加你喜欢的香水，订单通过 WhatsApp 发送。",
 "commander.kicker": "下单",
 "commander.h2": "一条消息就搞定",
@@ -708,7 +770,7 @@ if (LANGUES_ACTIVES) try { const l = localStorage.getItem("langue"); if (l && TE
 if (LANGUES_ACTIVES) document.getElementById("langue").hidden = false;
 const t = (k, v = {}) => (TEXTES[langue][k] ?? TEXTES.fr[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
 const typeDe = p => t("type." + p.type);
-const qualiteDe = q => t("q." + q);
+const qualiteDe = q => UNE_QUALITE ? "" : t("q." + q);
 function traduit() {
   document.documentElement.lang = langue;
   document.documentElement.dir = langue === "ar" ? "rtl" : "ltr";
@@ -741,7 +803,9 @@ if (!calme) addEventListener("pointermove", e => {
 const defile = $("#defile"), flacon = $("#flacon"), geant = $("#nom-geant"), compteur = $("#compteur");
 defile.style.height = (DEFILE.length * 90 + 20) + "svh";
 DEFILE.forEach(() => compteur.append(document.createElement("span")));
-DEFILE.forEach(p => { const i = new Image(); i.src = `${src(p)}`; });
+$("#nb-parfums").textContent = PARFUMS.length;
+// Les autres flacons du défilé se chargent une fois la page affichée, pas avant
+addEventListener("load", () => setTimeout(() => DEFILE.forEach(p => { const i = new Image(); i.src = src(p); }), 1500));
 let affiche = -1;
 function montre(i) {
   if (i === affiche) return;
@@ -814,6 +878,7 @@ PARFUMS.forEach(p => {
   const v = c.querySelector(".vitrine");
   if (!calme) {
     v.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
       const b = v.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
       v.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 12}deg)`;
       v.firstElementChild.style.transform = `translateZ(30px) rotateY(${x * 30}deg)`;
@@ -822,6 +887,24 @@ PARFUMS.forEach(p => {
   }
   grille.append(c);
 });
+// Téléphone : un point par page de 4, celui de la page vue s'allonge ; toucher un point y va
+const pages = $("#pages"), nbPages = Math.ceil(PARFUMS.length / 4);
+for (let k = 0; k < nbPages; k++) {
+  const b = document.createElement("button");
+  b.type = "button"; b.setAttribute("aria-label", `Page ${k + 1} sur ${nbPages}`);
+  b.addEventListener("click", () => grille.scrollTo({ left: grille.children[k * 4].offsetLeft - 16, behavior: calme ? "auto" : "smooth" }));
+  pages.append(b);
+}
+const pageVue = () => {
+  let k = 0, ecart = Infinity;
+  for (let i = 0; i < nbPages; i++) {
+    const d = Math.abs(grille.children[i * 4].offsetLeft - 16 - grille.scrollLeft);
+    if (d < ecart) { ecart = d; k = i; }
+  }
+  [...pages.children].forEach((b, i) => b.setAttribute("aria-current", i === k));
+};
+grille.addEventListener("scroll", () => requestAnimationFrame(pageVue), { passive: true });
+pageVue();
 
 /* Commande WhatsApp */
 try { JSON.parse(localStorage.getItem("commande-v2") || "[]").forEach(([k, n]) => { const v = lit(k); if (v.p && GRILLE[v.q] && GRILLE[v.q][v.ml]) panier.set(k, n); }); } catch (e) {}
@@ -840,7 +923,7 @@ let minuteur;
 function dit(t) { toast.textContent = t; toast.classList.add("vu"); clearTimeout(minuteur); minuteur = setTimeout(() => toast.classList.remove("vu"), 1800); }
 
 function message() {
-  const lignes = [...panier].map(([k, n]) => { const { p, ml, q } = lit(k); return `- ${n} × 1001 ${p.nom}, ${ml} ${t("ml")} ${qualiteDe(q)} (${euros(prixDe(ml, q) * n)})`; });
+  const lignes = [...panier].map(([k, n]) => { const { p, ml, q } = lit(k); return `- ${n} × 1001 ${p.nom}, ${variante(ml, q)} (${euros(prixDe(ml, q) * n)})`; });
   const total = [...panier].reduce((s, [k, n]) => { const { ml, q } = lit(k); return s + prixDe(ml, q) * n; }, 0);
   const qui = [$("#prenom").value.trim() && t("msg.prenom") + " " + $("#prenom").value.trim(), $("#ville").value.trim() && t("msg.ville") + " " + $("#ville").value.trim()].filter(Boolean);
   return { total, texte: [t("msg.bonjour"), ...lignes, `${t("msg.total")} ${euros(total)}`, ...qui].join("\n") };
@@ -872,7 +955,7 @@ function rafraichit() {
 function ajoute(id, ml, q) {
   const k = cle(id, ml, q);
   panier.set(k, (panier.get(k) || 0) + 1); rafraichit();
-  dit(t("toast.ajoute", { nom: `1001 ${PARFUMS.find(p => p.id === id).nom}, ${ml} ${t("ml")} ${qualiteDe(q)}` }));
+  dit(t("toast.ajoute", { nom: `1001 ${PARFUMS.find(p => p.id === id).nom}, ${variante(ml, q)}` }));
 }
 document.addEventListener("click", e => {
   const c = e.target.closest(".choix[data-ml]");
@@ -1032,7 +1115,7 @@ function fabriqueFlacon() {
 /* Étiquettes : face nette préparée, imprimée sur une moitié de flacon, bords fondus, filet doré au raccord */
 const charge = u => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = u; });
 async function prepare(p, info) {
-  const [imgCorps, imgBouchon] = await Promise.all([charge(`img/etiquettes/${p.id}-corps.webp`), charge(`img/etiquettes/${p.id}-bouchon.jpg`)]);
+  const [imgCorps, imgBouchon] = await Promise.all([charge(`img/etiquettes/${p.id}-corps.webp`), charge(`img/etiquettes/${p.id}-bouchon.webp`)]);
   const texture = img => {
     const reduc = petitEcran ? Math.min(1, 1300 / img.height) : 1;  // moins de mémoire sur téléphone
     const c = document.createElement("canvas");
@@ -1053,10 +1136,10 @@ let sx = 0, sy = 0;
 addEventListener("pointermove", e => { sx = e.clientX / innerWidth - .5; sy = e.clientY / innerHeight - .5; }, { passive: true });
 
 /* ---------- chargement ---------- */
-await Promise.race([Promise.all([document.fonts.load('italic 400 80px "Bodoni Moda"')]), new Promise(r => setTimeout(r, 2500))]);
+// Vitesse : on ne charge d'abord que le flacon de l'accueil ; les autres quand on approche du défilé.
 const infos = await (await fetch("img/etiquettes/infos.json")).json();
-const etiquettes = await Promise.all(DEFILE.map(p => prepare(p, infos[p.id])));
-const parId = id => etiquettes[DEFILE.findIndex(p => p.id === id)];
+const enCours = {};
+const etiquetteDe = p => enCours[p.id] ??= prepare(p, infos[p.id]);
 
 /* ---------- accueil : My Oud qui tourne, à faire tourner soi-même ---------- */
 try {
@@ -1065,7 +1148,7 @@ try {
   canvas.className = "trois-d-accueil"; canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "Flacon roll-on 1001 My Oud en 3D, à faire tourner");
   const { renderer, scene, camera } = monteRendu(canvas, true);
   const f = fabriqueFlacon(); scene.add(f.groupe); scene.add(ombreDouce());
-  const e = parId("my-oud"); f.pose(e, e, 0);
+  const e = await etiquetteDe(DEFILE.find(p => p.id === "my-oud")); f.pose(e, e, 0);
   scene3.prepend(canvas); scene3.classList.add("en-3d");
   surveille(renderer, () => { canvas.remove(); scene3.classList.remove("en-3d"); });
   const cadre = () => {
@@ -1100,7 +1183,14 @@ try {
 } catch (err) { console.warn("Accueil 3D indisponible", err); }
 
 /* ---------- défilé : le flacon tourne en continu avec le défilement ---------- */
-try {
+// Textures du défilé : seulement quand on commence à descendre vers lui (avant, ce sont les images qui servent)
+await new Promise(ok => {
+  const io = new IntersectionObserver(([x]) => { if (x.isIntersecting) { io.disconnect(); ok(); } }, { rootMargin: "0px 0px -35% 0px" });
+  io.observe(document.querySelector("#defile"));
+});
+await Promise.race([document.fonts.load('italic 400 80px "Bodoni Moda"'), new Promise(r => setTimeout(r, 2500))]);
+const etiquettes = await Promise.all(DEFILE.map(etiquetteDe)).catch(() => null);
+if (etiquettes) try {
   const section = document.querySelector("#defile"), collant = section.querySelector(".collant");
   const canvas = document.createElement("canvas");
   canvas.className = "trois-d"; canvas.setAttribute("aria-hidden", "true");

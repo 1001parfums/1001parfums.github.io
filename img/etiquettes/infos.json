@@ -13,20 +13,6 @@
   "couleurBords": "#905e36",
   "parfum": "#bb831a"
  },
- "milano": {
-  "haut": 0.3,
-  "bas": 0.893,
-  "arc": 160,
-  "corpsHaut": 0.283,
-  "capHaut": 0.025,
-  "capRayon": 0.9157,
-  "capDessus": "#9c6b2e",
-  "rapport": 0.5696,
-  "couleurHaut": "#826753",
-  "couleurBas": "#bf7e66",
-  "couleurBords": "#c7914e",
-  "parfum": "#cd8b30"
- },
  "sweet-seduction": {
   "haut": 0.297,
   "bas": 0.893,
